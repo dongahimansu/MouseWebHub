@@ -114,35 +114,52 @@ footer{padding:14px 2px;color:var(--text-muted);font-size:10px}footer span{paddi
 .theme-toggle{background:var(--button-secondary-bg);color:var(--button-secondary-text);border:1px solid var(--border-color);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:12px;font-weight:700}
 .theme-toggle:hover{background:var(--button-subtle-bg)}
 .mouse-tester-iframe{width:100%;height:calc(100vh - 120px);border:0;border-radius:13px;overflow:hidden}
-#page-mouseTester.active{height:calc(100vh - 130px);display:grid;grid-template-rows:auto auto auto minmax(0,1fr) minmax(0,1fr);gap:12px;overflow:hidden}
+#page-mouseTester.active{height:auto;min-height:calc(100vh - 130px);display:grid;grid-template-rows:none;align-content:start;gap:12px;overflow:visible}
 #page-mouseTester.active~.copyright{display:none}
 #page-mouseTester .page-heading{margin:0}
 #page-mouseTester .stats-grid{margin:0;gap:10px}
 #page-mouseTester .stat{padding:10px 14px}
 #page-mouseTester .stat span{margin-bottom:5px}
 #page-mouseTester .two-col{min-height:0;gap:12px}
-#page-mouseTester .panel{min-height:0;margin:0;padding:14px;overflow:hidden}
+#page-mouseTester .panel{min-height:0;margin:0;padding:14px;overflow:visible}
 #page-mouseTester .panel-head{margin-bottom:8px}
 #page-mouseTester .info-list{min-height:0;margin-bottom:0}
 #page-mouseTester .info-item{padding:5px 0}
-#page-mouseTester #historyList{min-height:0!important;max-height:none!important;overflow:hidden!important}
+#page-mouseTester #historyList{min-height:0!important;max-height:180px!important;overflow:auto!important}
 #page-mouseTester .chart{height:32px!important}
+.tester-profile-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;background:#111827;border:1px solid #374151;border-radius:11px}
+.tester-profile-banner>strong{font-size:11px;color:#d1fae5;white-space:nowrap}
+.tester-profile-banner select{height:34px;min-width:130px;border:1px solid #475569;border-radius:7px;background:#1f2937;color:#f9fafb;padding:0 9px;font:inherit;font-size:11px}
+.tester-profile-values{display:flex;align-items:center;gap:6px;flex:1;flex-wrap:wrap}
+.tester-profile-value{padding:5px 8px;border:1px solid #374151;border-radius:7px;background:#1f2937;color:#d1d5db;font-size:10px;white-space:nowrap}
+.tester-profile-value b{color:#6ee7b7}
+#page-mouseTester .two-col.tester-bottom{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tester-visualizer{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:10px;align-items:stretch}
+.tester-motion-canvas{display:block;width:100%;height:130px;border:1px solid #374151;border-radius:8px;background:#111827;touch-action:none}
+.tester-motion-metrics{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.tester-motion-metrics .metric{padding:8px;background:#111827;border-color:#374151}
+.tester-motion-metrics .metric strong{color:#6ee7b7}
+.tester-scroll-values{display:block;margin-top:3px;color:var(--text-muted);font-size:9px;font-weight:500}
 .mouse-tester-open .sidebar{display:none}
 .mouse-tester-open .shell{height:calc(100vh - 72px);min-height:0;grid-template-columns:minmax(0,1fr)}
-.mouse-tester-open .content{height:100%;min-height:0;overflow:hidden;padding:12px 18px}
-.mouse-tester-open #page-mouseTester.active{height:100%;grid-template-rows:auto auto auto minmax(0,.8fr) minmax(0,1.2fr)}
+.mouse-tester-open .content{height:100%;min-height:0;overflow:auto;padding:12px 18px}
+.mouse-tester-open #page-mouseTester.active{height:auto;min-height:100%;grid-template-rows:none;overflow:visible}
 .mouse-tester-open #page-mouseTester .page-heading{align-items:center;flex-direction:row}
 .mouse-tester-open #page-mouseTester .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .mouse-tester-open #page-mouseTester .two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mouse-tester-open #page-mouseTester .two-col.tester-bottom{grid-template-columns:repeat(3,minmax(0,1fr))}
 .mouse-tester-open #page-mouseTester .info-list.tester-performance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 .mouse-tester-open #page-mouseTester .tester-performance .info-item{padding:2px 0}
 .mouse-tester-open #page-mouseTester .battery-main{min-height:0!important;height:34px}
 .mouse-tester-open #page-mouseTester .chart{height:24px!important}
 @media(max-height:760px) and (min-width:721px){#page-mouseTester.active{height:calc(100vh - 106px);gap:8px}#page-mouseTester .stats-grid{gap:8px}#page-mouseTester .stat{padding:7px 11px}#page-mouseTester .panel{padding:10px}#page-mouseTester .info-item{padding:3px 0}}
 @media(max-width:1050px){.shell{grid-template-columns:210px 1fr}.content{padding:28px 22px}.stats-grid{grid-template-columns:repeat(2,1fr)}.module-grid{grid-template-columns:repeat(2,1fr)}.config-columns,.config-row{grid-template-columns:1fr 1fr 1fr 75px}}
-@media(max-width:720px){.topbar{padding:0 14px}.brand small,.badge{display:none}.shell{display:block}.sidebar{padding:12px;border-right:0;border-bottom:1px solid var(--border-color)}.device-card{display:none}nav{display:flex;overflow:auto}.nav-item{white-space:nowrap;padding:9px}.sidebar-foot{display:none}.content{padding:22px 14px}.page-heading{align-items:flex-start;flex-direction:column}.stats-grid,.two-col{grid-template-columns:1fr 1fr}.module-grid{grid-template-columns:1fr 1fr}.config-toolbar{align-items:stretch;flex-direction:column}.config-toolbar select,.config-toolbar input{width:100%;min-width:0}.config-columns,.config-row{grid-template-columns:1fr 1fr}.config-columns span:nth-child(2),.config-row .option-range{display:none}.form-grid{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}.battery-grid{grid-template-columns:1fr}.battery-main{gap:16px}.battery-metrics{grid-template-columns:1fr}#page-mouseTester.active{height:auto;min-height:calc(100vh - 160px);grid-template-rows:auto auto auto auto auto;overflow:visible}#page-mouseTester .two-col{grid-template-columns:1fr;min-height:auto}#page-mouseTester .panel{overflow:visible}#page-mouseTester #historyList{overflow:auto!important;max-height:180px!important}.mouse-tester-open .content{padding:8px}.mouse-tester-open #page-mouseTester.active{height:100%;min-height:0;grid-template-rows:auto auto minmax(0,.8fr) minmax(0,1.2fr);overflow:hidden}.mouse-tester-open #page-mouseTester .two-col{grid-template-columns:repeat(2,minmax(0,1fr));min-height:0}.mouse-tester-open #page-mouseTester .panel{overflow:hidden}.mouse-tester-open #page-mouseTester #historyList{overflow:hidden!important;max-height:none!important}.mouse-tester-open #page-mouseTester .page-heading{gap:8px;margin:0}.mouse-tester-open #page-mouseTester .page-heading p{display:none}.mouse-tester-open #page-mouseTester .page-heading h1{font-size:20px;margin:2px 0}.mouse-tester-open #page-mouseTester .page-heading .eyebrow{font-size:8px}.mouse-tester-open #page-mouseTester .stats-grid{gap:5px}.mouse-tester-open #page-mouseTester .stat{padding:6px}.mouse-tester-open #page-mouseTester .stat span{font-size:9px}.mouse-tester-open #page-mouseTester .stat strong{font-size:12px}.mouse-tester-open #page-mouseTester .panel{padding:7px}.mouse-tester-open #page-mouseTester .panel-head{margin-bottom:4px}.mouse-tester-open #page-mouseTester .panel-head p{display:none}.mouse-tester-open #page-mouseTester .info-item{font-size:9px}.mouse-tester-open #page-mouseTester .battery-level{font-size:18px}}
+@media(max-width:720px){.topbar{padding:0 14px}.brand small,.badge{display:none}.shell{display:block}.sidebar{padding:12px;border-right:0;border-bottom:1px solid var(--border-color)}.device-card{display:none}nav{display:flex;overflow:auto}.nav-item{white-space:nowrap;padding:9px}.sidebar-foot{display:none}.content{padding:22px 14px}.page-heading{align-items:flex-start;flex-direction:column}.stats-grid,.two-col{grid-template-columns:1fr 1fr}.module-grid{grid-template-columns:1fr 1fr}.config-toolbar{align-items:stretch;flex-direction:column}.config-toolbar select,.config-toolbar input{width:100%;min-width:0}.config-columns,.config-row{grid-template-columns:1fr 1fr}.config-columns span:nth-child(2),.config-row .option-range{display:none}.form-grid{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}.battery-grid{grid-template-columns:1fr}.battery-main{gap:16px}.battery-metrics{grid-template-columns:1fr}#page-mouseTester.active{height:auto;min-height:calc(100vh - 160px);grid-template-rows:auto auto auto auto auto auto;overflow:visible}#page-mouseTester .two-col{grid-template-columns:1fr;min-height:auto}#page-mouseTester .panel{overflow:visible}#page-mouseTester #historyList{overflow:auto!important;max-height:180px!important}.mouse-tester-open .content{padding:8px}.mouse-tester-open #page-mouseTester.active{height:100%;min-height:0;grid-template-rows:auto auto auto auto minmax(0,.8fr) minmax(0,1.2fr);overflow:hidden}.mouse-tester-open #page-mouseTester .two-col{grid-template-columns:repeat(2,minmax(0,1fr));min-height:0}.mouse-tester-open #page-mouseTester .tester-bottom{grid-template-columns:1fr 1fr 1fr}.mouse-tester-open #page-mouseTester .panel{overflow:hidden}.mouse-tester-open #page-mouseTester #historyList{overflow:hidden!important;max-height:none!important}.mouse-tester-open #page-mouseTester .page-heading{gap:8px;margin:0}.mouse-tester-open #page-mouseTester .page-heading p{display:none}.mouse-tester-open #page-mouseTester .page-heading h1{font-size:20px;margin:2px 0}.mouse-tester-open #page-mouseTester .page-heading .eyebrow{font-size:8px}.mouse-tester-open #page-mouseTester .stats-grid{gap:5px}.mouse-tester-open #page-mouseTester .stat{padding:6px}.mouse-tester-open #page-mouseTester .stat span{font-size:9px}.mouse-tester-open #page-mouseTester .stat strong{font-size:12px}.mouse-tester-open #page-mouseTester .panel{padding:7px}.mouse-tester-open #page-mouseTester .panel-head{margin-bottom:4px}.mouse-tester-open #page-mouseTester .panel-head p{display:none}.mouse-tester-open #page-mouseTester .info-item{font-size:9px}.mouse-tester-open #page-mouseTester .battery-level{font-size:18px}}
 @media(max-width:430px){.stats-grid,.module-grid{grid-template-columns:1fr}.top-actions button{padding:9px}.config-columns{display:none}.config-row{grid-template-columns:1fr}.config-row .option-range{display:block}.battery-main{align-items:flex-start}.battery-visual{min-width:65px}.battery-icon{width:44px;height:78px}}
 @media(max-width:720px){.mouse-tester-open #page-mouseTester.active{grid-template-rows:auto auto auto minmax(0,.8fr) minmax(0,1.2fr)}.mouse-tester-open #page-mouseTester .two-col:last-child .panel:first-child .chart{display:none}}
+@media(max-width:720px){.mouse-tester-open .content{height:100%;overflow:auto}.mouse-tester-open #page-mouseTester.active{height:auto;min-height:100%;grid-template-rows:none;overflow:visible}.mouse-tester-open #page-mouseTester .panel{overflow:visible}.mouse-tester-open #page-mouseTester #historyList{max-height:180px!important;overflow:auto!important}}
+@media(max-width:1100px){#page-mouseTester .two-col.tester-bottom,.mouse-tester-open #page-mouseTester .two-col.tester-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}#page-mouseTester .tester-bottom article:last-child{grid-column:1/-1}}
+@media(max-width:720px){#page-mouseTester .two-col.tester-bottom,.mouse-tester-open #page-mouseTester .two-col.tester-bottom{grid-template-columns:1fr}#page-mouseTester .tester-bottom article:last-child{grid-column:auto}}
 
 .prof-mapping{grid-column:1/-1}.map-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.map-help{font-size:10px;color:var(--text-muted);text-align:right}.map-tabs{display:flex;gap:6px;flex-wrap:wrap}.map-tabs button{border:1px solid var(--input-border);background:var(--input-bg);color:var(--text-main);border-radius:7px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}.map-tabs button.on{background:var(--battery-good);color:#07111d;border-color:var(--battery-good)}.map-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.map-row{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;align-items:center;border:1px solid var(--border-color);border-radius:7px;padding:7px 8px;background:rgba(255,255,255,.025)}.map-button{display:grid;gap:2px}.map-button small{font-size:9px;color:var(--text-muted)}.map-row select{width:100%;min-width:0}@media(max-width:900px){.map-list{grid-template-columns:1fr}}.map-select{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.map-select label{display:grid;gap:5px;max-width:330px}.map-selected-hint{font-size:10px;color:var(--text-muted);padding-bottom:8px}.map-tabs{display:flex;gap:6px;flex-wrap:wrap}.map-tabs button{border:1px solid var(--input-border);background:var(--input-bg);color:var(--text-main);border-radius:7px;padding:6px 10px;font:inherit;font-weight:700;cursor:default}.map-tabs button.on{background:rgba(85,210,210,.12);border-color:var(--battery-good)}.map-list{display:block}.map-table{display:grid;gap:6px;max-width:980px}.map-table-row{display:grid;grid-template-columns:minmax(190px,1.3fr) minmax(150px,1fr);gap:8px;align-items:center;padding:7px 9px;border:1px solid var(--border-color);border-radius:7px;background:rgba(255,255,255,.025)}.map-table-head{background:rgba(255,255,255,.06);font-size:10px;color:var(--text-muted)}.map-table-row select{width:100%;min-width:0}.prof-card .bar{transition:background-color .45s ease}.map-fixed-action{display:flex;align-items:center;min-height:23px;padding:3px 8px;border:1px solid var(--input-border);border-radius:3px;background:var(--input-bg);color:var(--text-muted);font-size:12px}.map-button{display:grid;gap:2px}.map-button small{font-size:9px;color:var(--text-muted)}.map-action-card{display:grid;gap:5px;border:1px solid var(--border-color);border-radius:8px;padding:10px;background:rgba(255,255,255,.025)}.map-action-card small{font-size:9px;color:var(--text-muted)}.map-action-card select{width:100%}@media(max-width:900px){.map-list{grid-template-columns:1fr}.map-select{display:block}}.map-test-panel{display:grid;gap:8px;border-top:1px solid var(--border-color);padding-top:12px}.map-test-panel textarea{width:100%;min-height:90px;resize:vertical;border:1px solid var(--input-border);border-radius:7px;padding:9px;background:var(--input-bg);color:var(--text-main);font:inherit}.button-map-panel{display:flex;flex-direction:column;gap:12px}.button-map-panel .prof-mapping{margin:0!important;border:0;padding:0}.button-map-panel .map-list{max-width:980px}.map-table-row{grid-template-columns:minmax(150px,1.2fr) repeat(3,minmax(120px,1fr))}</style>
 </head>
@@ -300,7 +317,22 @@ footer{padding:14px 2px;color:var(--text-muted);font-size:10px}footer span{paddi
 
       <section class="page" id="page-logs"><div class="page-heading"><div><div class="eyebrow">DIAGNOSTICS</div><h1>Activity log</h1><p>USB connection, configuration requests and transfer status.</p></div><button id="clearLogBtn" class="secondary">Clear log</button></div><article class="panel"><div id="logList" class="log-list"><div class="muted">No activity yet.</div></div></article></section>
 <section class="page" id="page-mouseTester">
-  <div class="page-heading"><div><div class="eyebrow">MOUSE TESTING</div><h1>Mouse Tester</h1><p>Test your mouse buttons, scroll wheel, and polling rate.</p></div><button type="button" class="secondary" id="testerBackBtn">Back to overview</button></div>
+  <div class="page-heading"><div><div class="eyebrow">MOUSE TESTING</div><h1>Mouse Tester</h1><p>Test your mouse buttons, scroll wheel, and polling rate.</p></div><div class="button-row"><button type="button" class="secondary" id="resetTesterBtn">Reset Metrics</button><button type="button" class="secondary" id="testerBackBtn">Back to overview</button></div></div>
+  <section class="tester-profile-banner" aria-label="Active profile and live parameters">
+    <strong>Active Profile &amp; Live Parameters</strong>
+    <select id="testerProfileSelect" disabled title="Connect a mouse to switch profiles" aria-label="Active profile">
+      <option value="0">Gaming</option><option value="1">MaxPerf</option><option value="2">Battery</option><option value="3">Sport</option><option value="4">Office</option>
+    </select>
+    <div class="tester-profile-values" aria-live="polite">
+      <span class="tester-profile-value">Report Rate <b id="testerPolling">—</b></span>
+      <span class="tester-profile-value">Pointer Speed <b id="testerCpi">—</b></span>
+      <span class="tester-profile-value">Scroll Speed <b id="testerScroll">—</b></span>
+      <span class="tester-profile-value">Sensor Angle <b id="testerAngle">—</b></span>
+      <span class="tester-profile-value">Acceleration <b id="testerAccel">—</b></span>
+      <span class="tester-profile-value">Straight-Line Assist <b id="testerSnap">—</b></span>
+    </div>
+    <button type="button" class="secondary" id="testerEditProfiles">Edit in Profiles</button>
+  </section>
   <div class="stats-grid">
     <article class="stat"><span>Left Click</span><strong id="count-left">0</strong></article>
     <article class="stat"><span>Right Click</span><strong id="count-right">0</strong></article>
@@ -310,8 +342,8 @@ footer{padding:14px 2px;color:var(--text-muted);font-size:10px}footer span{paddi
   <div class="stats-grid">
     <article class="stat"><span>DPI Button</span><strong id="count-dpi">0</strong></article>
     <article class="stat"><span>WIN + D</span><strong id="count-win-d">0</strong></article>
-    <article class="stat"><span>Scroll Up</span><strong id="count-scroll-up">0</strong></article>
-    <article class="stat"><span>Scroll Down</span><strong id="count-scroll-down">0</strong></article>
+    <article class="stat"><span>Scroll Up</span><strong id="count-scroll-up">0</strong><small class="tester-scroll-values" id="scroll-up-delta">ΔY raw 0 · scaled 0</small></article>
+    <article class="stat"><span>Scroll Down</span><strong id="count-scroll-down">0</strong><small class="tester-scroll-values" id="scroll-down-delta">ΔY raw 0 · scaled 0</small></article>
   </div>
   <div class="two-col">
     <article class="panel">
@@ -332,7 +364,7 @@ footer{padding:14px 2px;color:var(--text-muted);font-size:10px}footer span{paddi
       </div>
     </article>
   </div>
-  <div class="two-col">
+  <div class="two-col tester-bottom">
     <article class="panel">
       <div class="panel-head"><div><h2>Performance</h2><p>Polling rate metrics</p></div></div>
       <div class="info-list tester-performance">
@@ -351,6 +383,16 @@ footer{padding:14px 2px;color:var(--text-muted);font-size:10px}footer span{paddi
     <article class="panel">
       <div class="panel-head"><div><h2>Input History</h2><p>Recent events</p></div><span class="live-indicator" style="background:#ef4444;color:#fff;padding:4px 8px;border-radius:6px;font-size:10px;font-weight:800">LIVE</span></div>
       <div id="historyList" aria-live="polite" style="min-height:120px;max-height:200px;overflow:auto;display:grid;gap:4px"></div>
+    </article>
+    <article class="panel">
+      <div class="panel-head"><div><h2>2D Motion &amp; Angle Visualizer</h2><p>Move the mouse to trace real-time X/Y motion</p></div><button type="button" class="secondary" id="clearMotionCanvas">Clear Canvas</button></div>
+      <div class="tester-visualizer">
+        <canvas id="motionCanvas" class="tester-motion-canvas" aria-label="Mouse motion trajectory visualizer"></canvas>
+        <div class="tester-motion-metrics">
+          <div class="metric"><span>Movement Angle</span><strong id="motionAngle">—</strong></div>
+          <div class="metric"><span>Peak Velocity</span><strong id="peakVelocity">0 px/s</strong></div>
+        </div>
+      </div>
     </article>
   </div>
 </section>
@@ -392,6 +434,16 @@ const OPTIONS = {
   sleep3_timeout:{id:'rest2',range:[20480,327680],help:'Sleep 3 switch time [ms]',type:'int'},
   cpi:{id:'cpi',range:[0,2394],help:'CPI resolution',type:'int'}
  },
+ 'motion/paw3955': {
+  sleep_enable:{id:'sleep_enable',range:[0,1],help:'Allow the sensor to enter its REST power-saving states.',type:'int'},
+  downshift_run:{id:'downshift',range:[1,26112],help:'RUN to REST 1 transition time [ms].',type:'int'},
+  downshift_rest1:{id:'rest1',range:[2,16646400],help:'REST 1 to REST 2 transition time [ms].',type:'int'},
+  downshift_rest2:{id:'rest2',range:[8,66585600],help:'REST 2 to REST 3 transition time [ms].',type:'int'},
+  sample1:{id:'sample1',range:[1,255],help:'REST 1 sampling period [ms].',type:'int'},
+  sample2:{id:'sample2',range:[4,1020],step:4,help:'REST 2 sampling period [ms], in 4 ms steps.',type:'int'},
+  sample3:{id:'sample3',range:[8,2040],step:8,help:'REST 3 sampling period [ms], in 8 ms steps.',type:'int'},
+  cpi:{id:'cpi',range:[1,40000],help:'CPI resolution; PAW3955 supports 1-CPI steps.',type:'int'}
+ },
  'ble_qos': {
   sample_count_min:{id:'param_ble',range:[0,65535],help:'Number of connection samples used to judge Bluetooth channel quality.',type:'int'},
   min_channel_count:{id:'param_ble',range:[2,37],help:'Minimum number of Bluetooth channels to keep available.',type:'int'},
@@ -418,6 +470,7 @@ const FORMATS = {
 const FRIENDLY_MODULE_NAMES = {
  'motion/pmw3360':'Mouse sensor · PMW3360',
  'motion/paw3212':'Mouse sensor · PAW3212',
+ 'motion/paw3955':'Mouse sensor · PAW3955',
  'ble_qos':'Wireless connection quality',
  'ble_bond':'Bluetooth pairing',
  'factory_reset':'Factory reset',
@@ -431,6 +484,10 @@ const FRIENDLY_OPTION_NAMES = {
  sleep1_timeout:'Time before first sleep level',
  sleep2_timeout:'Time before second sleep level',
  sleep3_timeout:'Time before third sleep level',
+ sleep_enable:'Sensor sleep modes',
+ sample1:'REST 1 sample period',
+ sample2:'REST 2 sample period',
+ sample3:'REST 3 sample period',
  cpi:'Pointer sensitivity',
  sample_count_min:'Wireless signal checks',
  min_channel_count:'Available wireless channels',
@@ -462,6 +519,10 @@ const FRIENDLY_OPTION_HELP = {
  sleep1_timeout:'Delay before the sensor enters its first sleep level.',
  sleep2_timeout:'Delay before the sensor enters its second sleep level.',
  sleep3_timeout:'Delay before the sensor enters its third sleep level.',
+ sleep_enable:'Enable or disable the PAW3955 REST power-saving states.',
+ sample1:'REST 1 period; 1 ms register increments.',
+ sample2:'REST 2 period; the sensor accepts 4 ms increments.',
+ sample3:'REST 3 period; the sensor accepts 8 ms increments.',
  cpi:'CPI means counts per inch. Higher values make the pointer move farther for the same mouse movement.',
  sample_count_min:'Number of recent signal checks used to assess wireless reliability.',
  min_channel_count:'Minimum wireless channels kept available for the connection.',
@@ -486,6 +547,8 @@ const FRIENDLY_OPTION_HELP = {
 const OPTION_UNITS = {
  downshift_run:'ms', downshift_rest1:'ms', downshift_rest2:'ms',
  sleep1_timeout:'ms', sleep2_timeout:'ms', sleep3_timeout:'ms',
+ downshift_run:'ms', downshift_rest1:'ms', downshift_rest2:'ms',
+ sample1:'ms', sample2:'ms', sample3:'ms',
  cpi:'CPI', min_channel_count:'channels', eval_max_count:'channels',
  eval_duration:'seconds', eval_keepout_duration:'seconds',
  sample_count_min:'samples',
@@ -566,6 +629,7 @@ function activatePage(page){
   document.body.classList.toggle('profiles-open',page==='profiles');
   document.querySelectorAll('.nav-item').forEach(button=>button.classList.toggle('active',button.dataset.page===page));
   document.querySelectorAll('.page').forEach(section=>section.classList.toggle('active',section.id===`page-${page}`));
+  if(page==='mouseTester')requestAnimationFrame(drawMotionCanvas);
 }
 function eventId(moduleName, optionName){if(isDongleEndpoint()&&(moduleName==='bas'||moduleName.startsWith('bas/')))throw new Error('Battery settings are not available on the dongle. Select the connected mouse endpoint instead.');const m=modules[moduleName],deviceOption=optionMeta(moduleName,optionName).id;if(!m||m.options[deviceOption]===undefined)throw new Error(`Firmware option ${moduleName}/${deviceOption} is not present`);return (m.id<<4)|m.options[deviceOption].id}
 
@@ -788,7 +852,7 @@ async function getPeers(recipient=0,note=log){const peers={};try{await exchange(
 function selectorPositionLabel(recipient,direct=false){return direct?'OFF / USB':recipient===0?'BLE1':recipient===1?'BLE2':recipient===2?'RF1':recipient===3?'RF2':'Peer '+recipient}
 
 async function connectDevice(){if(!('hid' in navigator)){toast('WebHID is not supported. Use Chrome or Edge.');return}try{const chosen=await navigator.hid.requestDevice({filters:[{vendorId:VID,productId:PIDs[0]},{vendorId:VID,productId:PIDs[1]}]});if(!chosen.length)return;let lastError=null;for(const candidate of chosen){try{selected=candidate;await selected.open();const hasOutput=selected.collections.some(collection=>collection.outputReports.some(report=>report.reportId===REPORT_OUTPUT_ID));const hasFeature=selected.collections.some(collection=>collection.featureReports.some(report=>report.reportId===FEATURE_REPORT_ID));if(!hasOutput&&!hasFeature)throw new Error('Selected device exposes neither config Output Report 7 nor Feature Report 6.');useFeatureReports=!hasOutput&&hasFeature;selected.addEventListener('inputreport',handleConfigInputReport);log(`USB HID device opened: VID 0x${selected.vendorId.toString(16)}, PID 0x${selected.productId.toString(16)}; config transport ${useFeatureReports?'Feature Report 6':'Output Report 7'}, battery notifications Input Report 8`);if(await initializeSelected(candidate!==chosen[chosen.length-1]))return}catch(e){lastError=e;if(selected?.opened)try{await selected.close()}catch(closeError){log(`HID cleanup failed: ${closeError.message}`,'error')}selected=null;useFeatureReports=false}}if(lastError){log(`Connection failed: ${lastError.message}`,'error');toast(lastError.message)}}catch(e){log(`Connection failed: ${e.message}`,'error');toast(e.message)}}
-let initError=null;async function initializeSelected(silent=false){if(!selected)return;setBusy(true);const notes=[];const note=(m,t)=>notes.push([m,t]);initError=null;try{devices=[];try{const directInfo=await readInfo(0);const directConfig=await discoverConfig(0);devices.push({recipient:0,...directInfo,config:directConfig,direct:true})}catch(e){note(`USB endpoint is not directly configurable; checking connected peers: ${e.message}`)}const peers=await getPeers(0,note);for(const [peerHwid,recipient] of Object.entries(peers)){try{const info=await readInfo(recipient),config=await discoverConfig(recipient);devices.push({recipient,...info,config,direct:false,peerHwid})}catch(e){log(`Could not initialize peer ${peerHwid}: ${e.message}`,'error')}}if(!devices.length)throw new Error('No configurable G Mouse V1 or G Dongle V1 device endpoint was discovered');activeDevice=devices[0];activeRecipient=activeDevice.recipient;modules=activeDevice.config;renderConnected();log(`Initialized ${devices.length} device configuration endpoint(s).`,'success');toast(`Connected: ${activeDevice.board}`);refreshBatteryData();return true}catch(e){initError=e;if(!silent){notes.forEach(([m,t])=>log(m,t));log(`Device initialization failed: ${e.message}`,'error');toast(`Initialization failed: ${e.message}`)}try{await selected.close()}catch(closeError){log(`HID cleanup failed: ${closeError.message}`,'error')}selected=null;useFeatureReports=false;activeDevice=null;renderDisconnected();return false}finally{setBusy(false)}}
+let initError=null;async function initializeSelected(silent=false){if(!selected)return;setBusy(true);const notes=[];const note=(m,t)=>notes.push([m,t]);initError=null;try{devices=[];try{const directInfo=await readInfo(0);const directConfig=await discoverConfig(0);devices.push({recipient:0,...directInfo,config:directConfig,direct:true})}catch(e){note(`USB endpoint is not directly configurable; checking connected peers: ${e.message}`)}const peers=await getPeers(0,note);for(const [peerHwid,recipient] of Object.entries(peers)){try{const info=await readInfo(recipient),config=await discoverConfig(recipient);devices.push({recipient,...info,config,direct:false,peerHwid})}catch(e){log(`Could not initialize peer ${peerHwid}: ${e.message}`,'error')}}if(!devices.length)throw new Error('No configurable G Mouse V1 or G Dongle V1 device endpoint was discovered');activeDevice=devices[0];activeRecipient=activeDevice.recipient;modules=activeDevice.config;renderConnected();ProfileUI.connectionChanged();log(`Initialized ${devices.length} device configuration endpoint(s).`,'success');toast(`Connected: ${activeDevice.board}`);refreshBatteryData();return true}catch(e){initError=e;if(!silent){notes.forEach(([m,t])=>log(m,t));log(`Device initialization failed: ${e.message}`,'error');toast(e.message)}try{await selected.close()}catch(closeError){log(`HID cleanup failed: ${closeError.message}`,'error')}selected=null;useFeatureReports=false;activeDevice=null;renderDisconnected();ProfileUI.connectionChanged();return false}finally{setBusy(false)}}
 function renderConnected(){
   $('connectBtn').disabled=true;
   if(!activeDevice)return;
@@ -861,11 +925,11 @@ function renderConnected(){
   }else renderConfig();
 }
 function renderDisconnected(){$('connectBtn').disabled=false;activatePage('overview');updateDeviceTabs(null);$('connectionBadge').textContent='Not connected';$('connectionBadge').className='badge offline';$('deviceName').textContent='No device selected';$('deviceMeta').textContent='Connect your G Mouse V1 or G Dongle V1 to begin.';$('disconnectBtn').disabled=true;$('startDfuBtn').disabled=true;$('dfuTrust').disabled=true;$('endpointSelect').disabled=true;$('endpointSelect').innerHTML='<option>Connect a device</option>';['refreshBtn','readAllBtn','getFwInfoBtn','getDevInfoBtn','rebootBtn','dfuFile'].forEach(id=>$(id).disabled=true);$('statBoard').textContent=$('statHwid').textContent=$('statModules').textContent=$('statUsb').textContent='—';$('moduleCount').textContent='0 setting groups';$('moduleOverview').className='module-grid empty-state';$('moduleOverview').textContent='Connect a device to discover its settings.';$('moduleSelect').disabled=true;$('moduleSelect').innerHTML='<option>Connect a device</option>';$('configSearch').disabled=true;$('configPanel').className='panel config-panel empty-state';$('configPanel').textContent='Connect a device to load settings.'}
-async function disconnect(){try{if(selected?.opened)await selected.close()}catch{}selected=null;useFeatureReports=false;activeDevice=null;devices=[];modules={};currentFw=null;dfuImage=null;$('refreshBatteryBtn').disabled=true;renderDisconnected();log('USB device disconnected')}
+async function disconnect(){try{if(selected?.opened)await selected.close()}catch{}selected=null;useFeatureReports=false;activeDevice=null;devices=[];modules={};currentFw=null;dfuImage=null;$('refreshBatteryBtn').disabled=true;renderDisconnected();ProfileUI.connectionChanged();log('USB device disconnected')}
 
 function optionMeta(moduleName,optName){const m=OPTIONS[moduleName]||{};return m[optName]||{id:optName,range:null,help:'Firmware-reported option (no local metadata available)',type:'raw'}}
 function moduleOptionMap(moduleName){const actual=modules[moduleName]?.options||{};const result={};for(const [name,meta] of Object.entries(OPTIONS[moduleName]||{})){if(actual[meta.id]!==undefined)result[name]={...meta,deviceOption:meta.id,deviceId:actual[meta.id].id}}for(const [name,desc] of Object.entries(actual)){if(!Object.values(OPTIONS[moduleName]||{}).some(meta=>meta.id===name))result[name]={id:name,range:null,help:'',type:'raw',deviceOption:name,deviceId:desc.id}}return result}
-function inputForOption(name,meta){const input=document.createElement('input');input.dataset.option=name;input.type='text';input.placeholder=meta.type==='action'?'No value needed':meta.type==='hex'?'Enter channel map (hex)':meta.type==='text'?'Enter channel numbers':meta.type==='raw'?'Read only':'Read current value';if(meta.range&&meta.type==='int'){const scale=OPTION_SCALES[name]||1;input.type='number';input.min=meta.range[0]/scale;input.max=meta.range[1]/scale;input.step=scale>1?1/scale:'1'}input.disabled=meta.type==='action'||meta.type==='raw';return input}
+function inputForOption(name,meta){const input=document.createElement('input');input.dataset.option=name;input.type='text';input.placeholder=meta.type==='action'?'No value needed':meta.type==='hex'?'Enter channel map (hex)':meta.type==='text'?'Enter channel numbers':meta.type==='raw'?'Read only':'Read current value';if(meta.range&&meta.type==='int'){const scale=OPTION_SCALES[name]||1;input.type='number';input.min=meta.range[0]/scale;input.max=meta.range[1]/scale;input.step=meta.step|| (scale>1?1/scale:'1')}input.disabled=meta.type==='action'||meta.type==='raw';return input}
 function renderConfig(){
   if(!activeDevice)return;
   const name=$('moduleSelect').value,panel=$('configPanel');
@@ -966,6 +1030,76 @@ function renderConfig(){
     warning.append(warningIcon,warningText);
     panel.append(warning);
     return;
+  }
+  if(name==='motion/paw3955'&&modules[name]?.options?.lift_calibration){
+    const calibration=modules[name].options.lift_calibration;
+    delete opts.lift_calibration;
+    const card=document.createElement('section');
+    card.className='peer-erase-panel';
+    const heading=document.createElement('h2');
+    heading.textContent='Lift-off calibration';
+    const instructions=document.createElement('p');
+    instructions.textContent='Use the mouse on the surface you want to calibrate. Start the procedure, move the mouse at least 20 inches (50 cm), then finish and save.';
+    const status=document.createElement('p');
+    status.setAttribute('aria-live','polite');
+    status.textContent='Calibration status has not been read.';
+    const buttons=document.createElement('div');
+    buttons.className='button-row';
+    const start=document.createElement('button');
+    start.className='peer-erase-action';
+    start.textContent='Start calibration';
+    const finish=document.createElement('button');
+    finish.className='peer-erase-action';
+    finish.textContent='Finish & save';
+    const refresh=document.createElement('button');
+    refresh.className='read-btn';
+    refresh.textContent='Refresh status';
+    const calibrationEvent=(modules[name].id<<4)|calibration.id;
+    async function readCalibrationStatus(){
+      const data=await exchange(activeRecipient,calibrationEvent,STATUS.FETCH);
+      if(!data||data.length!==4)throw new Error('Unexpected PAW3955 calibration status payload');
+      const wire=new DataView(data.buffer,data.byteOffset,data.byteLength).getUint32(0,true);
+      const state=wire>>>24;
+      if(state===1)status.textContent='Calibration in progress. Move the mouse at least 20 inches (50 cm), then finish.';
+      else if(state===2)status.textContent=`Calibration complete. Result bytes: A=${(wire>>>16)&255}, B=${(wire>>>8)&255}, C=${wire&255}.`;
+      else status.textContent='No completed calibration is currently reported by the sensor.';
+      return state;
+    }
+    start.addEventListener('click',async()=>{
+      if(!confirm('Place the mouse on the intended surface and begin calibration? You must move it at least 20 inches (50 cm) before finishing.'))return;
+      start.disabled=true;
+      try{
+        const command=new Uint8Array(4);
+        new DataView(command.buffer).setUint32(0,1,true);
+        await exchange(activeRecipient,calibrationEvent,STATUS.SET,command);
+        const state=await readCalibrationStatus();
+        if(state!==1)throw new Error('The sensor did not enter calibration mode');
+        log('PAW3955 lift calibration started','success');
+      }catch(error){log(`Could not start lift calibration: ${error.message}`,'error');toast(error.message)}
+      finally{start.disabled=false}
+    });
+    finish.addEventListener('click',async()=>{
+      finish.disabled=true;
+      try{
+        if(await readCalibrationStatus()!==1)throw new Error('Start calibration before finishing');
+        const command=new Uint8Array(4);
+        new DataView(command.buffer).setUint32(0,2,true);
+        await exchange(activeRecipient,calibrationEvent,STATUS.SET,command);
+        if(await readCalibrationStatus()!==2)throw new Error('The sensor did not confirm calibration completion');
+        log('PAW3955 lift calibration completed','success');
+        toast('Lift calibration completed');
+      }catch(error){log(`Could not finish lift calibration: ${error.message}`,'error');toast(error.message)}
+      finally{finish.disabled=false}
+    });
+    refresh.addEventListener('click',async()=>{
+      refresh.disabled=true;
+      try{await readCalibrationStatus()}
+      catch(error){log(`Could not read lift-calibration status: ${error.message}`,'error');toast(error.message)}
+      finally{refresh.disabled=false}
+    });
+    buttons.append(start,finish,refresh);
+    card.append(heading,instructions,status,buttons);
+    panel.append(card);
   }
   const intro=document.createElement('p');
   intro.className='config-intro muted';
@@ -1099,7 +1233,7 @@ async function readOption(moduleName,optName,row){const input=row.querySelector(
 function valueToBytes(moduleName,optName,raw,priorRaw=null){const meta=optionMeta(moduleName,optName);const deviceOpt=optionMeta(moduleName,optName).id;const fmt=findFormat(moduleName,deviceOpt);if(fmt){const fields=fmt.fields;const parsed={};for(const [field] of fields){const rowInput=document.querySelector(`[data-option="${CSS.escape(field)}"]`);if(rowInput&&rowInput.value.trim()!==''){const scale=OPTION_SCALES[field]||1;const scaled=Number(rowInput.value)*scale;const rounded=Math.round(scaled);if(Math.abs(scaled-rounded)>1e-8)throw new Error(`${friendlyOptionName(moduleName,field)} supports up to two decimal places`);parsed[field]=rounded}}const prior=priorRaw?u8(priorRaw):new Uint8Array(fmt.size);const out=new Uint8Array(fmt.size);const dv=new DataView(out.buffer);let off=0;for(const [field,type] of fields){let n=parsed[field];if(n===undefined){const old=new DataView(prior.buffer,prior.byteOffset,prior.byteLength);if(type==='u8')n=old.getUint8(off);else if(type==='u16')n=old.getUint16(off,true);else n=old.getInt16(off,true)}if(type==='u8'){if(!Number.isInteger(n)||n<0||n>255)throw new Error(`${friendlyOptionName(moduleName,field)} must be between 0 and 255`);dv.setUint8(off,n);off++}else if(type==='u16'){if(!Number.isInteger(n)||n<0||n>65535)throw new Error(`${friendlyOptionName(moduleName,field)} must be between 0 and 65535`);dv.setUint16(off,n,true);off+=2}else{if(!Number.isInteger(n)||n< -32768||n>32767)throw new Error(`${friendlyOptionName(moduleName,field)} must be between -32768 and 32767`);dv.setInt16(off,n,true);off+=2}}return out}
  if(meta.type==='hex'){let s=String(raw).trim().replace(/^0x/i,'');if(!/^[0-9a-fA-F]{1,10}$/.test(s))throw new Error('Enter up to 10 hexadecimal digits');s=s.padStart(10,'0');return Uint8Array.from(s.match(/../g).reverse().map(x=>parseInt(x,16)))}
  if(meta.type==='text'&&moduleName==='ble_qos'&&deviceOpt==='blacklist'){const vals=String(raw).split(',').map(x=>x.trim()).filter(Boolean).map(Number);let mask=0;for(const n of vals){if(!Number.isInteger(n)||n<0||n>15)throw new Error('Wi-Fi channel entries must be 0–15');mask|=1<<n}const a=new Uint8Array(2);new DataView(a.buffer).setUint16(0,mask,true);return a}
- if(meta.type==='int'){const n=Number(raw);if(!Number.isInteger(n)||n<meta.range[0]||n>meta.range[1])throw new Error(`Value must be ${meta.range[0]}–${meta.range[1]}`);const a=new Uint8Array(4);new DataView(a.buffer).setUint32(0,n>>>0,true);return a}
+ if(meta.type==='int'){const n=Number(raw);if(!Number.isInteger(n)||n<meta.range[0]||n>meta.range[1]||(meta.step&&((n-meta.range[0])%meta.step)!==0))throw new Error(`Value must be ${meta.range[0]}–${meta.range[1]}${meta.step?` in steps of ${meta.step}`:''}`);const a=new Uint8Array(4);new DataView(a.buffer).setUint32(0,n>>>0,true);return a}
  if(meta.type==='raw'){const s=String(raw).trim().replace(/\s/g,'');if(!/^(?:[0-9a-fA-F]{2})+$/.test(s))throw new Error('Raw value must be hexadecimal byte pairs');return Uint8Array.from(s.match(/../g).map(x=>parseInt(x,16)))}
  return null}
 async function writeOption(moduleName,optName,row){const meta=optionMeta(moduleName,optName),input=row.querySelector('input'),btn=row.querySelector('.write-btn');btn.disabled=true;try{let bytes=null;if(meta.type!=='action'){let raw=input.value;if(raw==='')throw new Error('Enter a value first');let oldRaw=null;if(findFormat(moduleName,optionMeta(moduleName,optName).id)){const fetched=await fetchOption(moduleName,optName);oldRaw=fetched.raw}bytes=valueToBytes(moduleName,optName,raw,oldRaw)}await exchange(activeRecipient,eventId(moduleName,optName),STATUS.SET,bytes);log(`${meta.type==='action'?'Ran':'Saved'} ${friendlyOptionName(moduleName,optName)}${input.value?`: ${formatOptionValue(moduleName,optName,input.value)}`:''}`,'success');toast('Device accepted the request')}catch(e){log(`Save failed for ${friendlyOptionName(moduleName,optName)}: ${e.message}`,'error');toast(e.message)}finally{btn.disabled=false}}
@@ -1165,6 +1299,12 @@ if('hid'in navigator)navigator.hid.addEventListener('disconnect',e=>{if(selected
         let totalDistance = 0;
         let previousPosition = null;
         let lastMoveTime = null;
+        let testerScrollPercent = 100;
+        let peakVelocity = 0;
+        let motionPoint = null;
+        const motionPath = [];
+        const motionCanvas = $('motionCanvas');
+        const motionContext = motionCanvas.getContext('2d');
 
         function formatNumber(value) {
             return Math.round(value).toLocaleString();
@@ -1185,7 +1325,7 @@ if('hid'in navigator)navigator.hid.addEventListener('disconnect',e=>{if(selected
             path.setAttribute('d', `M${points.join(' L')}`);
         }
 
-        function recordEvent(name, timestamp = performance.now(), includeHistory = true, count = 1) {
+        function recordEvent(name, timestamp = performance.now(), includeHistory = true, count = 1, detail = '') {
             totalEvents += count;
             document.getElementById('totalEvents').textContent = formatNumber(totalEvents);
             if (lastEventTime !== null) {
@@ -1202,7 +1342,7 @@ if('hid'in navigator)navigator.hid.addEventListener('disconnect',e=>{if(selected
             const entry = document.createElement('div');
             entry.className = 'history-entry';
             const label = document.createElement('span');
-            label.textContent = name;
+            label.textContent = detail ? `${name} · ${detail}` : name;
             const time = document.createElement('time');
             time.textContent = new Date().toLocaleTimeString();
             entry.append(label, time);
@@ -1218,12 +1358,12 @@ if('hid'in navigator)navigator.hid.addEventListener('disconnect',e=>{if(selected
             });
         }
 
-        function countInput(name, timestamp = performance.now()) {
+        function countInput(name, timestamp = performance.now(), detail = '') {
             if (!(name in counts)) return;
             counts[name]++;
             document.getElementById(`count-${name}`).textContent = formatNumber(counts[name]);
             flashMouseButton(name);
-            recordEvent(inputNames[name], timestamp);
+            recordEvent(inputNames[name], timestamp, true, 1, detail);
             if (name === 'left') {
                 if (lastLeftClick !== null) {
                     const interval = timestamp - lastLeftClick;
@@ -1242,10 +1382,15 @@ if('hid'in navigator)navigator.hid.addEventListener('disconnect',e=>{if(selected
             return $('page-mouseTester').classList.contains('active');
         }
 
+        function isTesterControlTarget(target) {
+            return target instanceof Element &&
+                !!target.closest('button,select,input,label,.page-heading,.tester-profile-banner');
+        }
+
         document.addEventListener('pointerdown', event => {
             if (!isMouseTesterActive()) return;
             if (event.pointerType !== 'mouse') return;
-            if (event.button === 0 && event.target.closest('.nav-button')) return;
+            if (isTesterControlTarget(event.target)) return;
             event.preventDefault();
             const name = ({
                 0: 'left',
@@ -1277,14 +1422,101 @@ if('hid'in navigator)navigator.hid.addEventListener('disconnect',e=>{if(selected
 
         document.addEventListener('wheel', event => {
             if (!isMouseTesterActive()) return;
-            event.preventDefault();
             const name = event.deltaY < 0 ? 'scroll-up' : 'scroll-down';
-            countInput(name);
-        }, {passive: false, capture: true});
+            const scaled = event.deltaY * testerScrollPercent / 100;
+            const detail = `ΔY raw ${event.deltaY.toFixed(1)} · scaled ${scaled.toFixed(1)}`;
+            $(`${name}-delta`).textContent = detail;
+            countInput(name, performance.now(), detail);
+        }, {capture: true});
+
+        function drawMotionCanvas() {
+            const rect = motionCanvas.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const dpr = window.devicePixelRatio || 1;
+            const width = Math.round(rect.width * dpr), height = Math.round(rect.height * dpr);
+            if (motionCanvas.width !== width || motionCanvas.height !== height) {
+                motionCanvas.width = width;
+                motionCanvas.height = height;
+            }
+            motionContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+            motionContext.clearRect(0, 0, rect.width, rect.height);
+            motionContext.strokeStyle = '#263445';
+            motionContext.lineWidth = 1;
+            for (let x = 20; x < rect.width; x += 20) {
+                motionContext.beginPath(); motionContext.moveTo(x, 0); motionContext.lineTo(x, rect.height); motionContext.stroke();
+            }
+            for (let y = 20; y < rect.height; y += 20) {
+                motionContext.beginPath(); motionContext.moveTo(0, y); motionContext.lineTo(rect.width, y); motionContext.stroke();
+            }
+            motionContext.strokeStyle = '#64748b';
+            motionContext.beginPath();
+            motionContext.moveTo(rect.width / 2, 0); motionContext.lineTo(rect.width / 2, rect.height);
+            motionContext.moveTo(0, rect.height / 2); motionContext.lineTo(rect.width, rect.height / 2);
+            motionContext.stroke();
+            if (motionPath.length < 2) return;
+            motionContext.strokeStyle = '#10b981';
+            motionContext.lineWidth = 2;
+            motionContext.lineJoin = 'round';
+            motionContext.lineCap = 'round';
+            motionContext.beginPath();
+            motionContext.moveTo(motionPath[0].x, motionPath[0].y);
+            for (let i = 1; i < motionPath.length; i++) {
+                const point = motionPath[i];
+                if (point.breakBefore) {
+                    motionContext.moveTo(point.x, point.y);
+                    continue;
+                }
+                const next = motionPath[i + 1];
+                if (next && !next.breakBefore) {
+                    motionContext.quadraticCurveTo(point.x, point.y,
+                        (point.x + next.x) / 2, (point.y + next.y) / 2);
+                } else {
+                    motionContext.lineTo(point.x, point.y);
+                }
+            }
+            motionContext.stroke();
+        }
+
+        function clearMotionCanvas() {
+            motionPath.length = 0;
+            motionPoint = null;
+            $('motionAngle').textContent = '—';
+            peakVelocity = 0;
+            $('peakVelocity').textContent = '0 px/s';
+            drawMotionCanvas();
+        }
+
+        function addMotion(dx, dy, speed) {
+            const rect = motionCanvas.getBoundingClientRect();
+            if (!rect.width || !rect.height || (!dx && !dy)) return;
+            if (!motionPoint) motionPoint = {x: rect.width / 2, y: rect.height / 2};
+            const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+            $('motionAngle').textContent = `${angle.toFixed(1)}°`;
+            peakVelocity = Math.max(peakVelocity, speed);
+            $('peakVelocity').textContent = `${formatNumber(peakVelocity)} px/s`;
+            const length = Math.hypot(dx, dy);
+            const scale = length > 24 ? 24 / length : 1;
+            const wrap = (value, size) => ((value % size) + size) % size;
+            const nextX = motionPoint.x + dx * scale;
+            const nextY = motionPoint.y + dy * scale;
+            motionPoint = {
+                x: wrap(nextX, rect.width),
+                y: wrap(nextY, rect.height),
+                breakBefore: nextX < 0 || nextX >= rect.width || nextY < 0 || nextY >= rect.height
+            };
+            motionPath.push(motionPoint);
+            if (motionPath.length > 500) motionPath.shift();
+            drawMotionCanvas();
+        }
 
         document.addEventListener('pointermove', event => {
             if (!isMouseTesterActive()) return;
             if (event.pointerType !== 'mouse') return;
+            if (isTesterControlTarget(event.target)) {
+                previousPosition = {x: event.clientX, y: event.clientY};
+                lastMoveTime = event.timeStamp || performance.now();
+                return;
+            }
             const samples = typeof event.getCoalescedEvents === 'function'
                 ? event.getCoalescedEvents()
                 : [event];
@@ -1331,9 +1563,44 @@ if('hid'in navigator)navigator.hid.addEventListener('disconnect',e=>{if(selected
             document.getElementById('delta').textContent = `${Math.round(dx)}, ${Math.round(dy)} px`;
             document.getElementById('velocity').textContent = `${formatNumber(speed)} px/s`;
             document.getElementById('distance').textContent = `${formatNumber(totalDistance)} px`;
+            addMotion(dx, dy, speed);
             updateChart('pollChart', pollingHistory.slice(-60), 0,
                 Math.max(125, ...pollingHistory.slice(-60)));
         });
+
+        function resetTesterMetrics() {
+            for (const name of Object.keys(counts)) {
+                counts[name] = 0;
+                $(`count-${name}`).textContent = '0';
+            }
+            $('totalEvents').textContent = '0';
+            $('eventInterval').textContent = '0';
+            $('doubleCount').textContent = '0';
+            $('lastDouble').textContent = '—';
+            $('currentHz').textContent = '0 Hz';
+            $('averageHz').textContent = '0 Hz';
+            $('maxHz').textContent = '0 Hz';
+            $('position').textContent = '—';
+            $('delta').textContent = '0 px';
+            $('velocity').textContent = '0 px/s';
+            $('distance').textContent = '0 px';
+            $('scroll-up-delta').textContent = 'ΔY raw 0 · scaled 0';
+            $('scroll-down-delta').textContent = 'ΔY raw 0 · scaled 0';
+            sampleTimes.length = 0; pollingHistory.length = 0; intervalHistory.length = 0;
+            totalEvents = 0; lastEventTime = null; lastLeftClick = null; doubleCount = 0;
+            intervalSum = 0; intervalCount = 0; maxHz = 0; totalDistance = 0;
+            previousPosition = null; lastMoveTime = null;
+            historyList.replaceChildren();
+            updateChart('intervalChart', [], 0, 1);
+            updateChart('pollChart', [], 0, 1);
+            clearMotionCanvas();
+        }
+
+        $('resetTesterBtn').addEventListener('click', resetTesterMetrics);
+        $('clearMotionCanvas').addEventListener('click', clearMotionCanvas);
+        motionCanvas.addEventListener('dblclick', clearMotionCanvas);
+        window.addEventListener('resize', drawMotionCanvas);
+        drawMotionCanvas();
 
 </script>
 <script>
@@ -1439,6 +1706,79 @@ const ProfileClient = {
 const ProfileUI = (() => {
   const ids = { bright: 'profBright', ledMode: 'profLedMode', ledEvery: 'profLedEvery', name: 'profName', polling: 'profPolling', cpi: 'profCpi', scroll: 'profScroll', angle: 'profAngle', accel: 'profAccel', snap: 'profSnap', snooze: 'profSnooze', saver: 'profSaver', color: 'profColor' };
   let slot = 0, active = 0, cache = [], loaded = [], busy = false;
+  const testerProfileNames = ['Gaming', 'MaxPerf', 'Battery', 'Sport', 'Office'];
+  const testerStateKey = 'gmouse-v1-active-profile-state';
+  const updateTesterProfile = (profile, index = active) => {
+    const picker = $('testerProfileSelect');
+    picker.value = String(index);
+    picker.disabled = busy || !selected?.opened || !modules.profile_mgr;
+    picker.title = picker.disabled ? 'Connect a mouse that supports profiles to switch profiles' : 'Switch the active mouse profile';
+    const p = profile ? ProfileCodec.normalize(profile) : null;
+    $('testerPolling').textContent = p ? POLL[p.polling] : '—';
+    $('testerCpi').textContent = p ? `${p.cpi} CPI` : '—';
+    $('testerScroll').textContent = p ? `${p.scroll}%` : '—';
+    $('testerAngle').textContent = p ? `${p.angle}°` : '—';
+    $('testerAccel').textContent = p ? (p.accel ? `${p.accel}%` : 'Off') : '—';
+    $('testerSnap').textContent = p ? (p.snap ? 'On' : 'Off') : '—';
+    if (p) {
+      testerScrollPercent = p.scroll;
+      try { localStorage.setItem(testerStateKey, JSON.stringify({index, name: testerProfileNames[index], profile: p})); }
+      catch (e) { log(`Could not persist active profile state: ${e.message}`, 'error'); }
+    }
+  };
+  async function loadTesterProfile(index) {
+    const editorSlot = slot;
+    const profile = await ProfileClient.load(index);
+    await ProfileClient.set('edit_slot', [editorSlot]);
+    return profile;
+  }
+  async function openTester() {
+    const picker = $('testerProfileSelect');
+    picker.disabled = busy || !selected?.opened || !modules.profile_mgr;
+    if (!selected?.opened || !modules.profile_mgr || busy) return;
+    setBusy(true);
+    try {
+      active = await ProfileClient.active();
+      const profile = await loadTesterProfile(active);
+      cache[active] = profile; loaded[active] = true;
+      updateTesterProfile(profile, active);
+    } catch (e) {
+      log(`Could not load active profile for Mouse Tester: ${e.message}`, 'error');
+      toast(e.message);
+    } finally { setBusy(false); updateTesterProfile(cache[active] || null, active); }
+  }
+  async function switchTesterProfile(index) {
+    if (busy || !selected?.opened || !modules.profile_mgr) return;
+    setBusy(true);
+    try {
+      const profile = loaded[index] && cache[index] ? cache[index] : await loadTesterProfile(index);
+      await ProfileClient.activate(index);
+      cache[index] = profile; loaded[index] = true;
+      active = index;
+      updateTesterProfile(profile, index);
+      addHistory(`Mouse switched to profile ${index + 1} (Mouse Tester)`);
+      status(`The mouse now uses profile ${index + 1}.`, 'success');
+      refresh();
+    } catch (e) {
+      updateTesterProfile(cache[active] || null, active);
+      log(`Profile switch failed: ${e.message}`, 'error');
+      toast(e.message);
+    } finally { setBusy(false); updateTesterProfile(cache[active] || null, active); }
+  }
+  $('testerProfileSelect').addEventListener('change', event => switchTesterProfile(Number(event.target.value)));
+  $('testerEditProfiles').addEventListener('click', () => {
+    if (document.querySelector('nav [data-page="profiles"]').hidden) {
+      toast('Profiles are unavailable for this endpoint.');
+      return;
+    }
+    activatePage('profiles');
+    open();
+  });
+  document.querySelector('nav [data-page="mouseTester"]').addEventListener('click', openTester);
+  try {
+    const saved = JSON.parse(localStorage.getItem(testerStateKey) || 'null');
+    if (saved?.profile && Number.isInteger(saved.index) && saved.index >= 0 && saved.index < 5) updateTesterProfile(saved.profile, saved.index);
+  } catch (e) { log(`Saved active profile state is invalid: ${e.message}`, 'error'); }
   const status = (t, kind) => {
     $('profStatus').textContent = t;
     $('profStatus').className = 'status-line ' + (kind || 'muted');
@@ -1512,7 +1852,7 @@ const ProfileUI = (() => {
   };
   const readForm = () => { const p = {}; for (const [k, id] of Object.entries(ids)) p[k] = $(id).value; p.battery = [0, 1, 2, 3].map(i => $('profBat' + i).value); p.map = readMap(); return p; };
   const fillForm = p => { mapDraft = null; for (const [k, id] of Object.entries(ids)) $(id).value = p[k]; p.battery.forEach((c, i) => $('profBat' + i).value = c); renderMap(p); };
-  const setBusy = b => { busy = b; ['profSaveBtn', 'profMapSaveBtn', 'profActivateBtn', 'profReloadBtn'].forEach(id => $(id).disabled = b || !modules.profile_mgr); };
+  const setBusy = b => { busy = b; ['profSaveBtn', 'profMapSaveBtn', 'profActivateBtn', 'profReloadBtn'].forEach(id => $(id).disabled = b || !modules.profile_mgr); $('testerProfileSelect').disabled = b || !selected?.opened || !modules.profile_mgr; };
   const B = [['#00ff00', '#ffa000', '#ff0000', '#0000ff']][0];
   const mk = (name, polling, cpi, scroll, accel, snap, snooze, saver, color, bright, ledMode, ledEvery, short, long) =>
     ({ p: { name, polling, cpi, scroll, angle: 0, accel, snap, bright, ledMode, ledEvery, snooze, saver, color, battery: B }, short, long });
@@ -1620,7 +1960,7 @@ const ProfileUI = (() => {
       setButtonArrayType(await ProfileClient.buttonArrayType());
       status('Reading all profiles from the mouse…');
       for (let i = 0; i < 5; i++) { cache[i] = await ProfileClient.load(i); loaded[i] = true; }
-      slot = active; fillForm(cache[slot]); status('All profiles loaded from the mouse.');
+      slot = active; fillForm(cache[slot]); updateTesterProfile(cache[active], active); status('All profiles loaded from the mouse.');
     } catch (e) {
       setButtonArrayType(0);
       fillForm(ProfileCodec.normalize(PRESETS[slot].p));
@@ -1635,6 +1975,7 @@ const ProfileUI = (() => {
       const p = ProfileCodec.normalize(readForm()), changes = diff();
       await ProfileClient.save(slot, p);
       cache[slot] = p; fillForm(p);
+      if (active === slot) updateTesterProfile(p, active);
       addHistory(`Saved profile ${slot + 1}${changes.length ? ' — ' + changes.join('; ') : ' (no changes)'}`);
       status(`Profile ${slot + 1} saved to the mouse.`, 'success'); log(`Saved profile ${slot + 1} to the mouse`, 'success'); toast('Profile saved');
     } catch (e) { status(e.message, 'error'); toast(e.message); log(`Profile save failed: ${e.message}`, 'error'); }
@@ -1642,7 +1983,7 @@ const ProfileUI = (() => {
   }
   async function activate() {
     setBusy(true);
-    try { await ProfileClient.activate(slot); active = slot; addHistory(`Mouse switched to profile ${slot + 1}`); status(`The mouse now uses profile ${slot + 1}.`, 'success'); }
+    try { await ProfileClient.activate(slot); active = slot; updateTesterProfile(cache[slot] || ProfileCodec.normalize(readForm()), active); addHistory(`Mouse switched to profile ${slot + 1}`); status(`The mouse now uses profile ${slot + 1}.`, 'success'); }
     catch (e) { status(e.message, 'error'); toast(e.message); }
     finally { setBusy(false); refresh(); }
   }
@@ -1688,19 +2029,33 @@ const ProfileUI = (() => {
   // The mouse switches profile with its button. A direct USB or BLE link pushes the change; behind
   // the dongle there is no push, so the page also asks the mouse while the Profiles page is open.
   function onActive(n) {
-    if (!loaded.length || n === active || n < 0 || n > 4) return;
+    if (n < 0 || n > 4) return;
+    const changed = n !== active;
     active = n;
-    addHistory(`Mouse switched to profile ${n + 1} (button)`);
-    status(`The mouse switched to profile ${n + 1}.`, 'success');
-    toast(`Profile ${n + 1} is now in use`);
-    refresh();
+    if (cache[n]) updateTesterProfile(cache[n], n);
+    else if (document.body.classList.contains('mouse-tester-open')) {
+      loadTesterProfile(n).then(profile => {
+        if (active === n) updateTesterProfile(profile, n);
+      }).catch(e => log(`Could not refresh active profile: ${e.message}`, 'error'));
+    }
+    if (changed && loaded.length) {
+      addHistory(`Mouse switched to profile ${n + 1} (button)`);
+      status(`The mouse switched to profile ${n + 1}.`, 'success');
+      toast(`Profile ${n + 1} is now in use`);
+      refresh();
+    }
   }
   setInterval(async () => {
-    if (busy || document.hidden || !activeDevice || !modules.profile_mgr || !loaded.length ||
-        !document.body.classList.contains('profiles-open')) return;
+    const testerOpen = document.body.classList.contains('mouse-tester-open');
+    const profilesOpen = document.body.classList.contains('profiles-open') && loaded.length;
+    if (busy || document.hidden || !activeDevice || !modules.profile_mgr || (!profilesOpen && !testerOpen)) return;
     try { const n = await ProfileClient.active(); if (!busy) onActive(n); } catch { /* next poll retries */ }
   }, 2000);
-  return { open, onActive, setButtonArrayType };
+  function connectionChanged() {
+    updateTesterProfile(cache[active] || null, active);
+    if (selected?.opened && document.body.classList.contains('mouse-tester-open')) openTester();
+  }
+  return { open, onActive, setButtonArrayType, connectionChanged };
 })();
 </script>
 </body>
