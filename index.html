@@ -186,7 +186,7 @@ footer{padding:14px 2px;color:var(--text-muted);font-size:10px}footer span{paddi
         <button class="nav-item" data-page="logs"><span>≡</span> Activity log</button>
 <button class="nav-item" data-page="mouseTester"><span>🖱</span> Mouse Tester</button>
       </nav>
-      <div class="sidebar-foot">USB VID filter: <code>0x1915</code> · PIDs: <code>0x52de</code> (Mouse V1), <code>0x52dc</code> (Dongle V1)<br/>Chrome / Edge · WebHID</div>
+      <div class="sidebar-foot">VID filter: <code>0x1915</code> · PIDs: <code>0x52de</code> (Mouse USB), <code>0x52df</code> (Mouse BLE), <code>0x52dc</code> (Dongle USB)<br/>Chrome / Edge · WebHID</div>
     </aside>
     <section class="content">
       <section class="page active" id="page-overview">
@@ -408,7 +408,7 @@ footer{padding:14px 2px;color:var(--text-muted);font-size:10px}footer span{paddi
 // G Mouse V1 firmware config-channel transport.
 // Report 7 is Output and Report 8 is Input; each carries 128 bytes (4-byte header + 124 data bytes).
 // WebHID sendReport() receives the report payload without a report-ID byte.
-const VID = 0x1915, PIDs = [0x52de, 0x52dc];
+const VID = 0x1915, PIDs = [0x52de, 0x52df, 0x52dc];
 // Interrupt report IDs (used by Mouse)
 const REPORT_OUTPUT_ID = 7, REPORT_INPUT_ID = 8, REPORT_SIZE = 128, PAYLOAD_SIZE = REPORT_SIZE;
 // Feature report ID (used by Dongle and Mouse fallback)
@@ -851,7 +851,34 @@ async function readInfo(recipient){const board=await exchange(recipient,0,STATUS
 async function getPeers(recipient=0,note=log){const peers={};try{await exchange(recipient,0,STATUS.INDEX_PEERS);while(true){const d=await exchange(recipient,0,STATUS.GET_PEER);if(!d||d.length<2)break;const peerId=d[d.length-1];if(peerId===255)break;peers[hex(d.slice(0,-1))]=peerId;if(Object.keys(peers).length>255)return {}}}catch(e){note(`Peer discovery: ${e.message}`)}return peers}
 function selectorPositionLabel(recipient,direct=false){return direct?'OFF / USB':recipient===0?'BLE1':recipient===1?'BLE2':recipient===2?'RF1':recipient===3?'RF2':'Peer '+recipient}
 
-async function connectDevice(){if(!('hid' in navigator)){toast('WebHID is not supported. Use Chrome or Edge.');return}try{const chosen=await navigator.hid.requestDevice({filters:[{vendorId:VID,productId:PIDs[0]},{vendorId:VID,productId:PIDs[1]}]});if(!chosen.length)return;let lastError=null;for(const candidate of chosen){try{selected=candidate;await selected.open();const hasOutput=selected.collections.some(collection=>collection.outputReports.some(report=>report.reportId===REPORT_OUTPUT_ID));const hasFeature=selected.collections.some(collection=>collection.featureReports.some(report=>report.reportId===FEATURE_REPORT_ID));if(!hasOutput&&!hasFeature)throw new Error('Selected device exposes neither config Output Report 7 nor Feature Report 6.');useFeatureReports=!hasOutput&&hasFeature;selected.addEventListener('inputreport',handleConfigInputReport);log(`USB HID device opened: VID 0x${selected.vendorId.toString(16)}, PID 0x${selected.productId.toString(16)}; config transport ${useFeatureReports?'Feature Report 6':'Output Report 7'}, battery notifications Input Report 8`);if(await initializeSelected(candidate!==chosen[chosen.length-1]))return}catch(e){lastError=e;if(selected?.opened)try{await selected.close()}catch(closeError){log(`HID cleanup failed: ${closeError.message}`,'error')}selected=null;useFeatureReports=false}}if(lastError){log(`Connection failed: ${lastError.message}`,'error');toast(lastError.message)}}catch(e){log(`Connection failed: ${e.message}`,'error');toast(e.message)}}
+async function connectDevice(){
+  if(!('hid' in navigator)){toast('WebHID is not supported. Use Chrome or Edge.');return}
+  try{
+    const chosen=await navigator.hid.requestDevice({filters:PIDs.map(productId=>({vendorId:VID,productId}))});
+    if(!chosen.length)return;
+    let lastError=null;
+    for(const candidate of chosen){
+      try{
+        selected=candidate;
+        await selected.open();
+        const hasOutput=selected.collections.some(collection=>collection.outputReports.some(report=>report.reportId===REPORT_OUTPUT_ID));
+        const hasFeature=selected.collections.some(collection=>collection.featureReports.some(report=>report.reportId===FEATURE_REPORT_ID));
+        if(!hasOutput&&!hasFeature)throw new Error('Selected device exposes neither config Output Report 7 nor Feature Report 6.');
+        // Firmware config requests are completed through GET_FEATURE_REPORT; OUT_REPORT is not handled by usb_state.
+        useFeatureReports=hasFeature;
+        selected.addEventListener('inputreport',handleConfigInputReport);
+        log(`USB HID device opened: VID 0x${selected.vendorId.toString(16)}, PID 0x${selected.productId.toString(16)}; config transport ${useFeatureReports?'Feature Report 6':'Output Report 7'}, battery notifications Input Report 8`);
+        if(await initializeSelected(candidate!==chosen[chosen.length-1]))return
+      }catch(e){
+        lastError=e;
+        if(selected?.opened)try{await selected.close()}catch(closeError){log(`HID cleanup failed: ${closeError.message}`,'error')}
+        selected=null;
+        useFeatureReports=false
+      }
+    }
+    if(lastError){log(`Connection failed: ${lastError.message}`,'error');toast(lastError.message)}
+  }catch(e){log(`Connection failed: ${e.message}`,'error');toast(e.message)}
+}
 let initError=null;async function initializeSelected(silent=false){if(!selected)return;setBusy(true);const notes=[];const note=(m,t)=>notes.push([m,t]);initError=null;try{devices=[];try{const directInfo=await readInfo(0);const directConfig=await discoverConfig(0);devices.push({recipient:0,...directInfo,config:directConfig,direct:true})}catch(e){note(`USB endpoint is not directly configurable; checking connected peers: ${e.message}`)}const peers=await getPeers(0,note);for(const [peerHwid,recipient] of Object.entries(peers)){try{const info=await readInfo(recipient),config=await discoverConfig(recipient);devices.push({recipient,...info,config,direct:false,peerHwid})}catch(e){log(`Could not initialize peer ${peerHwid}: ${e.message}`,'error')}}if(!devices.length)throw new Error('No configurable G Mouse V1 or G Dongle V1 device endpoint was discovered');activeDevice=devices[0];activeRecipient=activeDevice.recipient;modules=activeDevice.config;renderConnected();ProfileUI.connectionChanged();log(`Initialized ${devices.length} device configuration endpoint(s).`,'success');toast(`Connected: ${activeDevice.board}`);refreshBatteryData();return true}catch(e){initError=e;if(!silent){notes.forEach(([m,t])=>log(m,t));log(`Device initialization failed: ${e.message}`,'error');toast(e.message)}try{await selected.close()}catch(closeError){log(`HID cleanup failed: ${closeError.message}`,'error')}selected=null;useFeatureReports=false;activeDevice=null;renderDisconnected();ProfileUI.connectionChanged();return false}finally{setBusy(false)}}
 function renderConnected(){
   $('connectBtn').disabled=true;
