@@ -162,6 +162,10 @@ footer{padding:14px 2px;color:var(--text-muted);font-size:10px}footer span{paddi
 @media(max-width:720px){#page-mouseTester .two-col.tester-bottom,.mouse-tester-open #page-mouseTester .two-col.tester-bottom{grid-template-columns:1fr}#page-mouseTester .tester-bottom article:last-child{grid-column:auto}}
 
 .prof-mapping{grid-column:1/-1}.map-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.map-help{font-size:10px;color:var(--text-muted);text-align:right}.map-tabs{display:flex;gap:6px;flex-wrap:wrap}.map-tabs button{border:1px solid var(--input-border);background:var(--input-bg);color:var(--text-main);border-radius:7px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}.map-tabs button.on{background:var(--battery-good);color:#07111d;border-color:var(--battery-good)}.map-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.map-row{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;align-items:center;border:1px solid var(--border-color);border-radius:7px;padding:7px 8px;background:rgba(255,255,255,.025)}.map-button{display:grid;gap:2px}.map-button small{font-size:9px;color:var(--text-muted)}.map-row select{width:100%;min-width:0}@media(max-width:900px){.map-list{grid-template-columns:1fr}}.map-select{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.map-select label{display:grid;gap:5px;max-width:330px}.map-selected-hint{font-size:10px;color:var(--text-muted);padding-bottom:8px}.map-tabs{display:flex;gap:6px;flex-wrap:wrap}.map-tabs button{border:1px solid var(--input-border);background:var(--input-bg);color:var(--text-main);border-radius:7px;padding:6px 10px;font:inherit;font-weight:700;cursor:default}.map-tabs button.on{background:rgba(85,210,210,.12);border-color:var(--battery-good)}.map-list{display:block}.map-table{display:grid;gap:6px;max-width:980px}.map-table-row{display:grid;grid-template-columns:minmax(190px,1.3fr) minmax(150px,1fr);gap:8px;align-items:center;padding:7px 9px;border:1px solid var(--border-color);border-radius:7px;background:rgba(255,255,255,.025)}.map-table-head{background:rgba(255,255,255,.06);font-size:10px;color:var(--text-muted)}.map-table-row select{width:100%;min-width:0}.prof-card .bar{transition:background-color .45s ease}.map-fixed-action{display:flex;align-items:center;min-height:23px;padding:3px 8px;border:1px solid var(--input-border);border-radius:3px;background:var(--input-bg);color:var(--text-muted);font-size:12px}.map-button{display:grid;gap:2px}.map-button small{font-size:9px;color:var(--text-muted)}.map-action-card{display:grid;gap:5px;border:1px solid var(--border-color);border-radius:8px;padding:10px;background:rgba(255,255,255,.025)}.map-action-card small{font-size:9px;color:var(--text-muted)}.map-action-card select{width:100%}@media(max-width:900px){.map-list{grid-template-columns:1fr}.map-select{display:block}}.map-test-panel{display:grid;gap:8px;border-top:1px solid var(--border-color);padding-top:12px}.map-test-panel textarea{width:100%;min-height:90px;resize:vertical;border:1px solid var(--input-border);border-radius:7px;padding:9px;background:var(--input-bg);color:var(--text-main);font:inherit}.button-map-panel{display:flex;flex-direction:column;gap:12px}.button-map-panel .prof-mapping{margin:0!important;border:0;padding:0}.button-map-panel .map-list{max-width:980px}.map-table-row{grid-template-columns:minmax(150px,1.2fr) repeat(3,minmax(120px,1fr))}</style>
+<style>
+.led-profile-controls{display:grid;gap:6px}.led-effect-heading{display:flex;justify-content:space-between;align-items:center;font-size:11px}.led-effect-heading span{color:var(--battery-good);font-weight:700}.led-effect-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.led-effect-grid button{min-height:32px;padding:5px 4px;border:1px solid var(--input-border);border-radius:5px;background:var(--button-secondary-bg);color:var(--button-secondary-text);font:inherit;font-size:9px;line-height:1.2;cursor:pointer}.led-effect-grid button.selected{background:#c9b8ee;color:#171321;border-color:#c9b8ee}.led-separate-toggle{display:flex!important;grid-template-columns:auto 1fr;align-items:center;gap:7px!important;font-weight:600!important}.led-separate-toggle input{width:auto;margin:0}.led-profile-controls .hint{font-size:9px;color:var(--text-muted);font-weight:400}.profiles-open #page-profiles .prof-sec:last-child{overflow-y:auto}.profiles-open #page-profiles .led-effect-grid button{min-height:27px;font-size:8px;padding:3px}
+@media(max-width:900px){.led-effect-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -227,9 +231,17 @@ footer{padding:14px 2px;color:var(--text-muted);font-size:10px}footer span{paddi
             <div class="prof-sec"><h3>Power and lights</h3>
               <div class="sl" data-sl="profSnooze"></div>
               <div class="sl" data-sl="profSaver"></div>
-              <div class="sl" data-sl="profBright"></div>
-              <div><div class="top" style="font-size:11px;font-weight:700;margin-bottom:5px">Profile light</div><div class="seg" data-seg="profLedMode"></div><input type="hidden" id="profLedMode" /></div>
-              <div class="sl" data-sl="profLedEvery" hidden></div>
+              <div class="led-profile-controls">
+                <div class="led-effect-heading"><strong>Base Effect</strong><span id="profLedEffectLabel">Normally On</span></div>
+                <div class="led-effect-grid" id="profLedEffectGrid"></div>
+                <input type="hidden" id="profLedEffect" value="5" />
+                <label class="led-separate-toggle"><input type="checkbox" id="profSeparateBrightness" /> Separate wired/wireless brightness</label>
+                <div class="sl" data-sl="profBright"></div>
+                <div class="sl" data-sl="profWiredBright" hidden></div>
+                <div class="sl" data-sl="profWirelessBright" hidden></div>
+                <div class="sl" data-sl="profLedSpeed"></div>
+                <div class="hint">USB power selects Wired Brightness; battery power selects Wireless Brightness.</div>
+              </div>
               <div class="prof-colors">
                 <label>Profile<input type="color" id="profColor" /></label>
                 <label>Good<input type="color" id="profBat0" /></label>
@@ -1633,15 +1645,22 @@ if('hid'in navigator)navigator.hid.addEventListener('disconnect',e=>{if(selected
 <script>
 /* Profiles: binary codec (same layout as src/util/profile_core.h), device client and editor. */
 const ProfileCodec = (() => {
-  const SIZE = 222, LEGACY_SIZE = 42, OLD_SIZE = 87, VERSION = 2, BUTTONS = 15, LAYERS = 3, ACTION_SIZE = 4;
+  const SIZE = 225, V2_SIZE = 222, LEGACY_SIZE = 42, OLD_SIZE = 87, VERSION = 3, BUTTONS = 15, LAYERS = 3, ACTION_SIZE = 4;
   const crc16 = (b, n) => { let c = 0xFFFF; for (let i = 0; i < n; i++) { c ^= b[i] << 8; for (let k = 0; k < 8; k++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; } return c; };
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.round(Number(v) || 0)));
+  const effectFromV2 = mode => [5, 3, 6][Number(mode)] ?? 5;
   const normalize = p => ({
     name: String(p.name || '').replace(/[^\x20-\x7E]/g, '').slice(0, 10),
     polling: clamp(p.polling, 0, 5),
     cpi: clamp(Math.round((Number(p.cpi) || 1600) / 50) * 50, 100, 25000),
     scroll: clamp(p.scroll, 10, 200), angle: clamp(p.angle, -30, 30), accel: clamp(p.accel, 0, 100),
-    snap: p.snap ? 1 : 0, bright: clamp(p.bright === undefined ? 100 : p.bright, 10, 100), ledMode: clamp(p.ledMode === undefined ? 1 : p.ledMode, 0, 2), ledEvery: clamp(p.ledEvery === undefined ? 10 : p.ledEvery, 1, 255), snooze: clamp(p.snooze, 0, 65535), saver: clamp(p.saver, 0, 65535),
+    snap: Number(p.snap) === 1 ? 1 : 0, bright: clamp(p.bright === undefined ? 100 : p.bright, 10, 100),
+    ledEffect: clamp(p.ledEffect === undefined ? effectFromV2(p.ledMode ?? 0) : p.ledEffect, 0, 8),
+    ledSpeed: clamp(p.ledSpeed === undefined ? 50 : p.ledSpeed, 1, 100),
+    separateBrightness: Number(p.separateBrightness) === 1 ? 1 : 0,
+    wiredBrightness: clamp(p.wiredBrightness === undefined ? (p.bright ?? 50) : p.wiredBrightness, 0, 100),
+    wirelessBrightness: clamp(p.wirelessBrightness === undefined ? (p.bright ?? 50) : p.wirelessBrightness, 0, 100),
+    snooze: clamp(p.snooze, 0, 65535), saver: clamp(p.saver, 0, 65535),
     color: p.color, battery: p.battery,
     map: Array.from({length: LAYERS}, (_, l) => Array.from({length: BUTTONS}, (_, i) => {
       const a = p.map?.[l]?.[i];
@@ -1658,31 +1677,39 @@ const ProfileCodec = (() => {
     b.set(hexToRgb(p.color), 12);
     p.battery.forEach((c, i) => b.set(hexToRgb(c), 15 + i * 3));
     for (let i = 0; i < p.name.length; i++) b[27 + i] = p.name.charCodeAt(i);
-    b[37] = p.bright; b[38] = p.ledMode; b[39] = p.ledEvery;
+    b[37] = p.bright; b[38] = p.ledEffect; b[39] = p.ledSpeed;
     p.map.forEach((layer, l) => layer.forEach((action, i) => {
       const offset = 40 + (l * BUTTONS + i) * ACTION_SIZE;
       const a = typeof action === 'object' ? action : {type: Number(action) || 0};
       b[offset] = a.type || 0; b[offset + 1] = a.usage || 0;
       b[offset + 2] = a.modifiers || 0;
     }));
+    b[220] = p.separateBrightness; b[221] = p.wiredBrightness; b[222] = p.wirelessBrightness;
     dv.setUint16(SIZE - 2, crc16(b, SIZE - 2), true);
     return b;
   };
   const decode = bytes => {
     const raw = Uint8Array.from(bytes);
     const size = raw.length === LEGACY_SIZE ? LEGACY_SIZE :
-      raw.length === OLD_SIZE ? OLD_SIZE : SIZE;
+      raw.length === OLD_SIZE ? OLD_SIZE : raw.length === V2_SIZE ? V2_SIZE : SIZE;
     const b = raw.slice(0, size), dv = new DataView(b.buffer);
     if (b.length !== size) throw new Error(`The mouse returned an unsupported profile size (${raw.length} bytes). Update the firmware before editing profiles.`);
     if (dv.getUint16(size - 2, true) !== crc16(b, size - 2)) throw new Error('Profile data failed its integrity check.');
-    if (b[0] !== VERSION && !(size !== SIZE && b[0] === 1)) throw new Error('This profile was written by a different firmware version.');
+    if (b[0] !== VERSION && !(size === V2_SIZE && b[0] === 2) &&
+        !(size !== SIZE && size !== V2_SIZE && b[0] === 1)) throw new Error('This profile was written by a different firmware version.');
     let name = ''; for (let i = 27; i < 37 && b[i]; i++) name += String.fromCharCode(b[i]);
     return {
       name, polling: b[1], cpi: dv.getUint16(2, true), scroll: b[4], angle: dv.getInt8(5), accel: b[6], snap: b[7],
-      snooze: dv.getUint16(8, true), saver: dv.getUint16(10, true), bright: b[37] || 100, ledMode: b[38], ledEvery: b[39] || 10, color: rgbToHex(b.slice(12, 15)),
+      snooze: dv.getUint16(8, true), saver: dv.getUint16(10, true), bright: b[37] || 100,
+      ledEffect: size === SIZE ? b[38] : effectFromV2(b[38]),
+      ledSpeed: size === SIZE ? (b[39] || 50) : 50,
+      separateBrightness: size === SIZE ? b[220] : 0,
+      wiredBrightness: size === SIZE ? b[221] : (b[37] || 100),
+      wirelessBrightness: size === SIZE ? b[222] : (b[37] || 100),
+      color: rgbToHex(b.slice(12, 15)),
       battery: [0, 1, 2, 3].map(i => rgbToHex(b.slice(15 + i * 3, 18 + i * 3))),
       map: Array.from({length: LAYERS}, (_, l) => Array.from({length: BUTTONS}, (_, i) => {
-        if (size !== SIZE) return 0;
+        if (size !== SIZE && size !== V2_SIZE) return 0;
         const o = 40 + (l * BUTTONS + i) * ACTION_SIZE;
         return {type: b[o], usage: b[o + 1], modifiers: b[o + 2]};
       }))
@@ -1691,6 +1718,7 @@ const ProfileCodec = (() => {
   return { encode, decode, normalize, SIZE };
 })();
 
+let profileWireSize = null;
 const ProfileClient = {
   id(name) {
     const m = modules.profile_mgr, o = m?.options?.[name];
@@ -1704,7 +1732,9 @@ const ProfileClient = {
     const head = await this.get('core');
     const tail = modules.profile_mgr?.options?.core_tail
       ? await this.get('core_tail') : new Uint8Array();
-    return ProfileCodec.decode(new Uint8Array([...head, ...tail]));
+    const bytes = new Uint8Array([...head, ...tail]);
+    profileWireSize = bytes.length;
+    return ProfileCodec.decode(bytes);
   },
   async buttonArrayType() {
     return modules.profile_mgr?.options?.button_array
@@ -1712,6 +1742,9 @@ const ProfileClient = {
       : 0;
   },
   async save(slot, profile) {
+    if (profileWireSize !== null && profileWireSize !== ProfileCodec.SIZE) {
+      throw new Error('This firmware does not support the new LED profile fields. Update the mouse firmware before saving.');
+    }
     await this.set('edit_slot', [slot]);
     const want = ProfileCodec.encode(profile);
     if (modules.profile_mgr?.options?.core_tail) {
@@ -1731,7 +1764,8 @@ const ProfileClient = {
 };
 
 const ProfileUI = (() => {
-  const ids = { bright: 'profBright', ledMode: 'profLedMode', ledEvery: 'profLedEvery', name: 'profName', polling: 'profPolling', cpi: 'profCpi', scroll: 'profScroll', angle: 'profAngle', accel: 'profAccel', snap: 'profSnap', snooze: 'profSnooze', saver: 'profSaver', color: 'profColor' };
+  const ids = { bright: 'profBright', ledEffect: 'profLedEffect', ledSpeed: 'profLedSpeed', wiredBrightness: 'profWiredBright', wirelessBrightness: 'profWirelessBright', name: 'profName', polling: 'profPolling', cpi: 'profCpi', scroll: 'profScroll', angle: 'profAngle', accel: 'profAccel', snap: 'profSnap', snooze: 'profSnooze', saver: 'profSaver', color: 'profColor' };
+  const POLL = ['125 Hz', '250 Hz', '500 Hz', '1000 Hz', '2000 Hz', '4000 Hz'];
   let slot = 0, active = 0, cache = [], loaded = [], busy = false;
   const testerProfileNames = ['Gaming', 'MaxPerf', 'Battery', 'Sport', 'Office'];
   const testerStateKey = 'gmouse-v1-active-profile-state';
@@ -1877,24 +1911,23 @@ const ProfileUI = (() => {
     });
     host.append(table);
   };
-  const readForm = () => { const p = {}; for (const [k, id] of Object.entries(ids)) p[k] = $(id).value; p.battery = [0, 1, 2, 3].map(i => $('profBat' + i).value); p.map = readMap(); return p; };
-  const fillForm = p => { mapDraft = null; for (const [k, id] of Object.entries(ids)) $(id).value = p[k]; p.battery.forEach((c, i) => $('profBat' + i).value = c); renderMap(p); };
-  const setBusy = b => { busy = b; ['profSaveBtn', 'profMapSaveBtn', 'profActivateBtn', 'profReloadBtn'].forEach(id => $(id).disabled = b || !modules.profile_mgr); $('testerProfileSelect').disabled = b || !selected?.opened || !modules.profile_mgr; };
+  const readForm = () => { const p = {}; for (const [k, id] of Object.entries(ids)) p[k] = $(id).value; p.separateBrightness = $('profSeparateBrightness').checked ? 1 : 0; p.battery = [0, 1, 2, 3].map(i => $('profBat' + i).value); p.map = readMap(); return p; };
+  const fillForm = p => { mapDraft = null; for (const [k, id] of Object.entries(ids)) $(id).value = p[k]; $('profSeparateBrightness').checked = Boolean(p.separateBrightness); p.battery.forEach((c, i) => $('profBat' + i).value = c); renderMap(p); };
+  const setBusy = b => { busy = b; const oldFirmware = profileWireSize !== null && profileWireSize !== ProfileCodec.SIZE; ['profSaveBtn', 'profMapSaveBtn', 'profActivateBtn', 'profReloadBtn'].forEach(id => $(id).disabled = b || !modules.profile_mgr || oldFirmware); $('testerProfileSelect').disabled = b || !selected?.opened || !modules.profile_mgr; };
   const B = [['#00ff00', '#ffa000', '#ff0000', '#0000ff']][0];
-  const mk = (name, polling, cpi, scroll, accel, snap, snooze, saver, color, bright, ledMode, ledEvery, short, long) =>
-    ({ p: { name, polling, cpi, scroll, angle: 0, accel, snap, bright, ledMode, ledEvery, snooze, saver, color, battery: B }, short, long });
+  const LED_EFFECTS = ['LED Off', 'Glorious Mode', 'Breathing', 'Breathing Single Color', 'Seamless Breathing', 'Normally On', 'Ghost', 'Fairies', 'Cascade'];
+  const mk = (name, polling, cpi, scroll, accel, snap, snooze, saver, color, bright, ledEffect, ledSpeed, short, long) =>
+    ({ p: { name, polling, cpi, scroll, angle: 0, accel, snap, bright, ledEffect, ledSpeed, separateBrightness: 0, wiredBrightness: bright, wirelessBrightness: bright, snooze, saver, color, battery: B }, short, long });
   const PRESETS = [
-    mk('Gaming', 3, 1600, 100, 0, 0, 300, 600, '#ff0000', 50, 0, 10, 'Balanced everyday gaming', 'Gaming: 1000 Hz, 1600 CPI, raw input with no acceleration. Red light always on.'),
-    mk('MaxPerf', 5, 3200, 100, 0, 0, 60, 120, '#ff00ff', 50, 0, 10, 'Fastest response, eSports', 'MaxPerf: 4000 Hz, 3200 CPI, quick sleep timers. Magenta light always on.'),
-    mk('Battery', 0, 800, 80, 0, 0, 15, 30, '#00ff00', 10, 1, 10, 'Longest battery life', 'Battery: 125 Hz, 800 CPI, 80% scroll, very short sleep timers. Dim green light fades only when the profile changes.'),
-    mk('Sport', 4, 2400, 100, 5, 0, 180, 360, '#ffff00', 80, 2, 5, 'Fast sweeping movements', 'Sport: 2000 Hz, 2400 CPI, 5% acceleration for wide swipes. Yellow light fades every 5 s.'),
-    mk('Office', 1, 1200, 100, 0, 1, 600, 1200, '#00ffff', 50, 0, 10, 'Precise design and office work', 'Office: 250 Hz, 1200 CPI, straight-line assist on for exact lines. Cyan light always on.')
+    mk('Gaming', 3, 1600, 100, 0, 0, 300, 600, '#ff0000', 50, 5, 50, 'Balanced everyday gaming', 'Gaming: 1000 Hz, 1600 CPI, raw input with no acceleration. Red light is normally on.'),
+    mk('MaxPerf', 5, 3200, 100, 0, 0, 60, 120, '#ff00ff', 50, 5, 50, 'Fastest response, eSports', 'MaxPerf: 4000 Hz, 3200 CPI, quick sleep timers. Magenta light is normally on.'),
+    mk('Battery', 0, 800, 80, 0, 0, 15, 30, '#00ff00', 10, 3, 35, 'Longest battery life', 'Battery: 125 Hz, 800 CPI, 80% scroll, very short sleep timers. Dim green single-colour breathing.'),
+    mk('Sport', 4, 2400, 100, 5, 0, 180, 360, '#ffff00', 80, 6, 50, 'Fast sweeping movements', 'Sport: 2000 Hz, 2400 CPI, 5% acceleration for wide swipes. Yellow Ghost glow.'),
+    mk('Office', 1, 1200, 100, 0, 1, 600, 1200, '#00ffff', 50, 5, 50, 'Precise design and office work', 'Office: 250 Hz, 1200 CPI, straight-line assist on for exact lines. Cyan light is normally on.')
   ];
-  const LEDMODE = ['Always on', 'Fade on change', 'Blink fade'];
-  const POLL = ['125 Hz', '250 Hz', '500 Hz', '1000 Hz', '2000 Hz', '4000 Hz'];
-  const LABEL = { name: 'Name', polling: 'Report rate', cpi: 'Pointer speed', scroll: 'Scroll speed', angle: 'Sensor angle', accel: 'Acceleration', snap: 'Straight-line assist', snooze: 'Sleep after idle', saver: 'Battery saver', bright: 'Light intensity', ledMode: 'Profile light mode', ledEvery: 'Blink interval', color: 'Profile light', battery: 'Battery lights' };
+  const LABEL = { name: 'Name', polling: 'Report rate', cpi: 'Pointer speed', scroll: 'Scroll speed', angle: 'Sensor angle', accel: 'Acceleration', snap: 'Straight-line assist', snooze: 'Sleep after idle', saver: 'Battery saver', bright: 'Light intensity', ledEffect: 'Base effect', ledSpeed: 'LED speed', separateBrightness: 'Separate brightness', wiredBrightness: 'Wired brightness', wirelessBrightness: 'Wireless brightness', color: 'Profile light', battery: 'Battery lights' };
   const dur = s => { s = Number(s) || 0; return s === 0 ? 'Never' : s < 60 ? `${s} s` : `${Math.round(s / 6) / 10} min`; };
-  const FMT = { polling: v => POLL[v] || v, cpi: v => `${v} CPI`, scroll: v => `${v}%`, angle: v => `${v}°`, accel: v => `${v}%`, snap: v => v ? 'On' : 'Off', ledMode: v => LEDMODE[v] || v, ledEvery: v => `${v} s`, snooze: dur, saver: dur, battery: v => v.join(' ') };
+  const FMT = { polling: v => POLL[v] || v, cpi: v => `${v} CPI`, scroll: v => `${v}%`, angle: v => `${v}°`, accel: v => `${v}%`, snap: v => v ? 'On' : 'Off', ledEffect: v => LED_EFFECTS[v] || v, ledSpeed: v => `${v}%`, separateBrightness: v => v ? 'On' : 'Off', bright: v => `${v}%`, wiredBrightness: v => `${v}%`, wirelessBrightness: v => `${v}%`, snooze: dur, saver: dur, battery: v => v.join(' ') };
   const show = (k, v) => (FMT[k] ? FMT[k](v) : v);
   const HIST_KEY = 'gmouse-v1-profile-history';
   const history = () => { try { return JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); } catch { return []; } };
@@ -1920,10 +1953,12 @@ const ProfileUI = (() => {
     { id: 'profAccel', title: 'Pointer acceleration', min: 0, max: 100, step: 5, def: 0, fmt: v => v == 0 ? 'Off' : `${v}%` },
     { id: 'profSnooze', title: 'Sleep after idle', min: 0, max: 1800, step: 10, def: 300, fmt: dur },
     { id: 'profSaver', title: 'Battery saver after', min: 0, max: 1800, step: 10, def: 60, fmt: dur },
-    { id: 'profBright', title: 'Light intensity', min: 10, max: 100, step: 5, def: 50, fmt: v => `${v}%` },
-    { id: 'profLedEvery', title: 'Blink fade every', min: 1, max: 60, step: 1, def: 10, fmt: v => `${v} s` }
+    { id: 'profBright', title: 'Shared brightness', min: 10, max: 100, step: 5, def: 50, fmt: v => `${v}%` },
+    { id: 'profWiredBright', title: 'Wired Brightness', min: 0, max: 100, step: 5, def: 60, fmt: v => `${v}%` },
+    { id: 'profWirelessBright', title: 'Wireless Brightness', min: 0, max: 100, step: 5, def: 100, fmt: v => `${v}%` },
+    { id: 'profLedSpeed', title: 'Speed', min: 1, max: 100, step: 1, def: 50, fmt: v => `${v}%` }
   ];
-  const SEGS = { profPolling: [[0, '125 Hz'], [1, '250 Hz'], [2, '500 Hz'], [3, '1000 Hz'], [4, '2000 Hz'], [5, '4000 Hz']], profSnap: [[0, 'Off'], [1, 'On']], profLedMode: [[0, 'Always on'], [1, 'Fade on change'], [2, 'Blink fade']] };
+  const SEGS = { profPolling: [[0, '125 Hz'], [1, '250 Hz'], [2, '500 Hz'], [3, '1000 Hz'], [4, '2000 Hz'], [5, '4000 Hz']], profSnap: [[0, 'Off'], [1, 'On']] };
   const buildControls = () => {
     for (const s of SLIDERS) {
       const host = document.querySelector(`[data-sl="${s.id}"]`);
@@ -1938,17 +1973,35 @@ const ProfileUI = (() => {
         host.append(b);
       }
     }
+    const effectHost = $('profLedEffectGrid');
+    LED_EFFECTS.forEach((label, value) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.v = value; b.textContent = label;
+      b.addEventListener('click', () => { $('profLedEffect').value = value; refresh(); });
+      effectHost.append(b);
+    });
   };
   const refresh = () => {
     const f = readForm();
     for (const s of SLIDERS) document.querySelector(`[data-sl="${s.id}"] .top b`).textContent = s.fmt(Number($(s.id).value));
     for (const id of Object.keys(SEGS)) document.querySelectorAll(`[data-seg="${id}"] button`).forEach(b => b.classList.toggle('on', b.dataset.v === String($(id).value)));
-    document.querySelector('[data-sl="profLedEvery"]').hidden = String($('profLedMode').value) !== '2';
+    document.querySelectorAll('#profLedEffectGrid button').forEach(b => {
+      const selected = b.dataset.v === String($('profLedEffect').value);
+      b.classList.toggle('selected', selected);
+      b.setAttribute('aria-pressed', String(selected));
+    });
+    $('profLedEffectLabel').textContent = LED_EFFECTS[Number($('profLedEffect').value)] || 'Unknown';
+    const splitBrightness = $('profSeparateBrightness').checked;
+    document.querySelector('[data-sl="profBright"]').hidden = splitBrightness;
+    document.querySelector('[data-sl="profWiredBright"]').hidden = !splitBrightness;
+    document.querySelector('[data-sl="profWirelessBright"]').hidden = !splitBrightness;
     const d = diff(), box = $('profDirty');
     box.hidden = !d.length;
     if (d.length) { box.innerHTML = '<b>Not saved to the mouse yet</b>'; const ul = document.createElement('ul'); d.forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.append(li); }); box.append(ul); }
     $('profDiscardBtn').disabled = busy || !d.length;
-    $('profMapSaveBtn').disabled = busy || !modules.profile_mgr || !d.length;
+    const oldFirmware = profileWireSize !== null && profileWireSize !== ProfileCodec.SIZE;
+    $('profSaveBtn').disabled = busy || !modules.profile_mgr || oldFirmware;
+    $('profMapSaveBtn').disabled = busy || !modules.profile_mgr || !d.length || oldFirmware;
     renderSlots();
   };
   const renderSlots = () => {
@@ -2028,6 +2081,33 @@ const ProfileUI = (() => {
       status('Backup loaded. Review the values, then choose Save to mouse.');
     } catch (e) { status(e.message, 'error'); toast(e.message); }
   }
+  async function followActiveProfile(index) {
+    if (busy || index === slot || !document.body.classList.contains('profiles-open')) return;
+    if (diff().length) {
+      status(`Profile ${index + 1} is now in use. Unsaved edits to profile ${slot + 1} were kept.`, 'error');
+      return;
+    }
+
+    setBusy(true);
+    let profileLoaded = false;
+    try {
+      const profile = await loadTesterProfile(index);
+      profileLoaded = true;
+      if (active !== index || diff().length) return;
+      cache[index] = profile;
+      loaded[index] = true;
+      slot = index;
+      fillForm(profile);
+      status(`Now editing profile ${index + 1}, which is in use.`, 'success');
+    } catch (e) {
+      log(`Could not load the active profile in the editor: ${e.message}`, 'error');
+      status(`Profile ${index + 1} is in use, but its settings could not be loaded.`, 'error');
+    } finally {
+      setBusy(false);
+      refresh();
+      if (profileLoaded && active !== slot && !diff().length) followActiveProfile(active);
+    }
+  }
   buildControls();
   $('profSaveBtn').addEventListener('click', save);
   $('profMapSaveBtn').addEventListener('click', save);
@@ -2042,6 +2122,7 @@ const ProfileUI = (() => {
   $('profDiscardBtn').addEventListener('click', () => { fillForm(cache[slot]); refresh(); status('Changes discarded.'); });
   $('profHistClear').addEventListener('click', () => { localStorage.removeItem(HIST_KEY); renderHistory(); });
   for (const id of [...Object.values(ids), 'profBat0', 'profBat1', 'profBat2', 'profBat3']) $(id).addEventListener('input', refresh);
+  $('profSeparateBrightness').addEventListener('change', refresh);
   $('profHistBtn').addEventListener('click', () => { renderHistory(); $('profHistDlg').showModal(); });
   $('profHistClose').addEventListener('click', () => $('profHistDlg').close());
   renderHistory();
@@ -2070,6 +2151,7 @@ const ProfileUI = (() => {
       status(`The mouse switched to profile ${n + 1}.`, 'success');
       toast(`Profile ${n + 1} is now in use`);
       refresh();
+      followActiveProfile(n);
     }
   }
   setInterval(async () => {
